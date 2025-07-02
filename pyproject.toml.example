@@ -1,0 +1,206 @@
+# pyproject.toml 配置示例（带注释说明）
+# 注意：实际的 pyproject.toml 文件不支持注释，这个文件仅用于学习参考
+
+[build-system]
+# 构建系统配置：告诉 Python 使用哪个工具来构建这个项目
+requires = ["hatchling"]        # 构建工具依赖
+build-backend = "hatchling.build"  # 构建后端
+
+[project]
+# 项目基本信息：定义项目的基本信息、依赖关系和发布信息
+name = "your-package-name"      # 包名（用于 pip install）
+version = "0.1.0"               # 版本号（建议使用语义化版本）
+description = "你的项目描述"
+readme = "README.md"            # 项目说明文件
+license = {text = "MIT"}        # 开源许可证
+authors = [                     # 作者信息
+    {name = "你的名字", email = "your.email@example.com"},
+]
+keywords = ["your", "keywords"] # PyPI 搜索关键词
+classifiers = [                 # PyPI 分类标签
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.8"       # Python 版本要求
+dependencies = [                # 核心依赖包（项目运行必需的）
+    "numpy>=1.21.0",
+    "pandas>=1.3.0",
+    "scipy>=1.7.0",
+]
+
+[project.optional-dependencies]
+# 可选依赖分组：将依赖按用途分组，可以按需安装
+dev = [                         # 开发工具依赖
+    "pytest>=6.0.0",            # 测试框架
+    "pytest-cov>=2.12.0",       # 测试覆盖率
+    "black>=22.0.0",            # 代码格式化
+    "isort>=5.10.0",            # 导入排序
+    "flake8>=4.0.0",            # 代码检查
+    "mypy>=0.950",              # 类型检查
+    "pre-commit>=2.19.0",       # Git 钩子
+]
+docs = [                        # 文档生成依赖
+    "sphinx>=4.0.0",            # 文档生成器
+    "sphinx-rtd-theme>=1.0.0",  # 文档主题
+    "myst-parser>=0.17.0",      # Markdown 解析器
+]
+deep-learning = [               # 深度学习依赖
+    "torch>=1.12.0",            # PyTorch
+    "tensorflow>=2.8.0",        # TensorFlow
+    "transformers>=4.20.0",     # Hugging Face
+]
+
+[project.scripts]
+# 命令行工具入口点：安装包后可以直接使用的命令
+your-cli = "your_package.cli:main"  # 将 your-cli 命令映射到 your_package.cli 模块的 main 函数
+
+[project.urls]
+# 项目相关链接
+Homepage = "https://github.com/yourusername/your-package"
+Documentation = "https://your-package.readthedocs.io/"
+Repository = "https://github.com/yourusername/your-package.git"
+"Bug Tracker" = "https://github.com/yourusername/your-package/issues"
+
+[tool.hatch.build.targets.wheel]
+# 构建工具配置：指定如何构建 wheel 包
+packages = ["src/your_package"]  # 指定要打包的目录
+
+[tool.hatch.build.targets.sdist]
+# 源码分发包配置：指定包含的文件
+include = [
+    "/src",                     # 源码目录
+    "/tests",                   # 测试目录
+    "/docs",                    # 文档目录
+    "README.md",                # 说明文件
+    "LICENSE",                  # 许可证文件
+    "pyproject.toml",           # 项目配置文件
+]
+
+[tool.black]
+# 代码格式化工具配置
+line-length = 88                # 每行最大字符数
+target-version = ['py38']       # 目标 Python 版本
+include = '\.pyi?$'             # 处理的文件类型（.py 和 .pyi）
+extend-exclude = '''            # 排除的目录
+/(
+  \.eggs                       # 构建产物
+  | \.git                      # Git 目录
+  | \.hg                       # Mercurial 目录
+  | \.mypy_cache               # MyPy 缓存
+  | \.tox                      # Tox 测试环境
+  | \.venv                     # 虚拟环境
+  | build                      # 构建目录
+  | dist                       # 分发目录
+)/
+'''
+
+[tool.isort]
+# 导入排序工具配置
+profile = "black"               # 使用 black 兼容的配置
+multi_line_output = 3           # 多行导入的格式
+line_length = 88                # 行长度限制
+known_first_party = ["your_package"]  # 本地包名
+
+[tool.mypy]
+# 类型检查工具配置
+python_version = "3.8"          # Python 版本
+warn_return_any = true          # 警告返回 Any 类型
+disallow_untyped_defs = true    # 禁止未类型化的函数定义
+disallow_incomplete_defs = true # 禁止不完整的类型定义
+check_untyped_defs = true       # 检查未类型化的函数定义
+disallow_untyped_decorators = true  # 禁止未类型化的装饰器
+no_implicit_optional = true     # 不允许隐式的 Optional
+warn_redundant_casts = true     # 警告冗余的类型转换
+warn_unused_ignores = true      # 警告未使用的忽略
+warn_no_return = true           # 警告没有返回值的函数
+warn_unreachable = true         # 警告不可达的代码
+strict_equality = true          # 严格的相等性检查
+
+[[tool.mypy.overrides]]
+# 特定模块的覆盖配置
+module = [
+    "numpy.*",                  # NumPy 相关模块
+    "pandas.*",                 # Pandas 相关模块
+    "scipy.*",                  # SciPy 相关模块
+    "sklearn.*",                # Scikit-learn 相关模块
+    "matplotlib.*",             # Matplotlib 相关模块
+    "seaborn.*",                # Seaborn 相关模块
+]
+ignore_missing_imports = true   # 忽略缺失的导入
+
+[tool.pytest.ini_options]
+# 测试框架配置
+minversion = "6.0"              # 最低 pytest 版本
+addopts = "-ra -q --strict-markers --strict-config"  # 默认选项
+testpaths = ["tests"]           # 测试文件目录
+python_files = ["test_*.py", "*_test.py"]  # 测试文件模式
+python_classes = ["Test*"]      # 测试类模式
+python_functions = ["test_*"]   # 测试函数模式
+
+[tool.coverage.run]
+# 代码覆盖率配置
+source = ["src"]                # 覆盖率统计的源码目录
+omit = [                        # 排除的文件
+    "*/tests/*",                # 测试文件
+    "*/test_*",                 # 测试相关文件
+    "*/__pycache__/*",          # Python 缓存文件
+]
+
+[tool.coverage.report]
+# 覆盖率报告配置
+exclude_lines = [               # 排除的行
+    "pragma: no cover",         # 显式排除的行
+    "def __repr__",             # 特殊方法
+    "if self.debug:",           # 调试代码
+    "if settings.DEBUG",        # 设置调试
+    "raise AssertionError",     # 断言错误
+    "raise NotImplementedError", # 未实现错误
+    "if 0:",                    # 死代码
+    "if __name__ == .__main__.:", # 主程序入口
+    "class .*\\bProtocol\\):",  # 协议类
+    "@(abc\\.)?abstractmethod", # 抽象方法
+]
+
+[tool.pre-commit.ci]
+# Git 钩子 CI 配置
+autofix_commit_msg = "style: auto fixes from pre-commit hooks"
+autoupdate_commit_msg = "ci: pre-commit autoupdate"
+
+[[tool.pre-commit.hooks]]
+# 预提交钩子配置
+id = "trailing-whitespace"      # 移除行尾空格
+args = ["--markdown-linebreak-ext=md"]
+
+[[tool.pre-commit.hooks]]
+id = "end-of-file-fixer"        # 文件末尾换行符修复
+args = ["--insert-final-newline"]
+
+[[tool.pre-commit.hooks]]
+id = "check-yaml"               # YAML 文件检查
+
+[[tool.pre-commit.hooks]]
+id = "check-added-large-files"  # 检查大文件
+args = ["--maxkb=500"]
+
+[[tool.pre-commit.hooks]]
+id = "black"                    # 代码格式化
+language_version = "python3"
+
+[[tool.pre-commit.hooks]]
+id = "isort"                    # 导入排序
+
+# 注意：以下钩子已被注释掉，因为可能产生较多警告
+# [[tool.pre-commit.hooks]]
+# id = "flake8"                  # 代码风格检查
+# args = ["--max-line-length=88", "--extend-ignore=E203,W503"]
+
+# [[tool.pre-commit.hooks]]
+# id = "mypy"                    # 类型检查
+# args = ["--ignore-missing-imports"]

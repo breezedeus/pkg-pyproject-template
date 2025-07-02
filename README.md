@@ -96,6 +96,8 @@ make html
 
 ## 📋 依赖管理
 
+> 💡 **配置说明**：详细的 `pyproject.toml` 配置解释请查看 [配置详解文档](docs/pyproject_explanation.md)
+
 ### 核心依赖
 
 - **numpy**: 数值计算
