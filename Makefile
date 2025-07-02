@@ -114,13 +114,15 @@ publish: build
 	@echo "发布到 PyPI..."
 	@echo "请确保已配置 PyPI 认证信息"
 	$(PIP) install twine
-	$(PYTHON) -m twine upload dist/*
+	# ⚠️ 公司内部项目，需要发布到公司内部仓库，不要发布到 PyPI
+	# $(PYTHON) -m twine upload dist/*
 
 publish-test: build
 	@echo "发布到测试 PyPI..."
 	@echo "请确保已配置测试 PyPI 认证信息"
 	$(PIP) install twine
-	$(PYTHON) -m twine upload --repository testpypi dist/*
+	# ⚠️ 公司内部项目，需要发布到公司内部仓库，不要发布到 PyPI
+	# $(PYTHON) -m twine upload --repository testpypi dist/*
 
 # 清理相关
 clean: clean-build clean-pyc clean-test clean-docs
