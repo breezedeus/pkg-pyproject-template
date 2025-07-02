@@ -81,6 +81,19 @@ pre-commit install
 pytest
 ```
 
+### 5. 生成文档
+
+```bash
+# 使用脚本生成文档
+./build_docs.sh
+
+# 或者手动生成
+cd docs
+make html
+```
+
+生成的文档位于 `docs/_build/html/index.html`，可以在浏览器中打开查看。
+
 ## 📋 依赖管理
 
 ### 核心依赖
