@@ -22,4 +22,4 @@
 
 .. code-block:: bash
 
-   algorithm-cli sort --input "3,1,4,1,5,9,2,6" 
+   algorithm-cli sort --input "3,1,4,1,5,9,2,6"

@@ -207,22 +207,22 @@ repos:
     rev: 24.3.0
     hooks:
       - id: black  # 代码格式化
-      
+
   - repo: https://github.com/pre-commit/mirrors-isort
     rev: v5.12.0
     hooks:
       - id: isort  # 导入语句排序
-      
+
   - repo: https://github.com/pycqa/flake8
     rev: 6.1.0
     hooks:
       - id: flake8  # 代码风格检查
-      
+
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.4.1
     hooks:
       - id: mypy  # 类型检查
-      
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v4.4.0
     hooks:
@@ -389,4 +389,4 @@ your-extra = [
 ## 📞 联系方式
 
 - 项目主页: [https://github.com/yourusername/pkg-pyproject-template](https://github.com/yourusername/pkg-pyproject-template)
-- 问题反馈: [https://github.com/yourusername/pkg-pyproject-template/issues](https://github.com/yourusername/pkg-pyproject-template/issues) 
+- 问题反馈: [https://github.com/yourusername/pkg-pyproject-template/issues](https://github.com/yourusername/pkg-pyproject-template/issues)

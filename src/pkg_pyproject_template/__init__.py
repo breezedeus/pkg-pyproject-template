@@ -32,4 +32,4 @@ PACKAGE_CONFIG = {
     "version": __version__,
     "description": "算法工程师Python包模板",
     "python_requires": ">=3.8",
-} 
+}
