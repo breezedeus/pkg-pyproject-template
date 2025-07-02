@@ -72,7 +72,7 @@ Repository = "https://github.com/yourusername/pkg-pyproject-template.git"
 "Bug Tracker" = "https://github.com/yourusername/pkg-pyproject-template/issues"
 
 [project.scripts]
-algorithm-cli = "algorithm_package_template.cli:main"
+algorithm-cli = "pkg_pyproject_template.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/pkg_pyproject_template"]
@@ -110,7 +110,7 @@ extend-exclude = '''
 profile = "black"
 multi_line_output = 3
 line_length = 88
-known_first_party = ["algorithm_package_template"]
+known_first_party = ["pkg_pyproject_template"]
 
 [tool.mypy]
 python_version = "3.8"
